@@ -16,15 +16,21 @@ type Programa = {
 };
 
 const PROGRAMAS = [
-  { nombre: "Ventana al Día", match: ["Ventana al día","Ventana al Dia","ventana al dia", "VENTANA AL DÍA", "VENTANA AL DIA"] },
-  { nombre: "Un Toque a las Noticias", match: ["Un Toque a las Noticias","un toque a las noticias", "UN TOQUE A LAS NOTICIAS"] },
-  { nombre: "Sintonizados", match: ["Sintonizados","sintonizados", "SINTONIZADOS"] },
-  { nombre: "Línea de Tres", match: ["Línea de Tres","linea de tres", "línea de tres","linea de 3"] },
-  { nombre: "Dios con Nosotros", match: ["Dios con Nosotros","Dios con nosotros", "DIOS CON NOSOTROS"] },
-  { nombre: "CAMPUS", match: ["Campus","campus"] },
-  { nombre: "Aventuras al Aire", match: ["AVENTURAS AL AIRE", "aventuras al aire"] },
+  { nombre: "Ventana al Día", match: ["ventana al dia"] },
+  { nombre: "Un Toque a las Noticias", match: ["un toque a las noticias"] },
+  { nombre: "Sintonizados", match: ["sintonizados"] },
+  { nombre: "Línea de Tres", match: ["linea de tres", "linea de 3"] },
+  { nombre: "Dios con Nosotros", match: ["dios con nosotros"] },
+  { nombre: "CAMPUS", match: ["campus"] },
+  { nombre: "Aventuras al Aire", match: ["aventuras al aire"] },
 ];
 
+function normalizar(texto: string): string {
+  return texto
+    .toLowerCase()
+    .normalize("NFD")
+    .replace(/[\u0300-\u036f]/g, ""); // quita tildes
+}
 function getVideoId(url: string): string | null {
   const match = url.match(/v=([^&]+)/);
   return match ? match[1] : null;
@@ -34,16 +40,15 @@ function obtenerUltimosProgramas(videos: Video[]): Programa[] {
   const resultado: Programa[] = [];
 
   for (const programa of PROGRAMAS) {
-    const filtrados = videos.filter((video: Video) =>
-      programa.match.some(p =>
-        video.title.toLowerCase().includes(p)
-      )
-    );
+    const filtrados = videos.filter((video: Video) => {
+      const tituloNormalizado = normalizar(video.title);
+      return programa.match.some((p) => tituloNormalizado.includes(normalizar(p)));
+    });
 
     if (filtrados.length > 0) {
       resultado.push({
         programa: programa.nombre,
-        ...filtrados[0]
+        ...filtrados[0],
       });
     }
   }
