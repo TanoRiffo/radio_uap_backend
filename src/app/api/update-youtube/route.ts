@@ -4,10 +4,10 @@ import db from '../../../../lib/firebaseAdmin';
 
 export async function GET(request: Request) {
   // Verificación de seguridad (opcional pero recomendada)
-  const authHeader = request.headers.get('authorization');
-  if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
-    return new Response('Unauthorized', { status: 401 });
-  }
+ // const authHeader = request.headers.get('authorization');
+ // if (authHeader !== `Bearer ${process.env.CRON_SECRET}`) {
+ //   return new Response('Unauthorized', { status: 401 });
+ // }
 
   try {
     const youtubePrograms = await fetchYouTubePrograms();
