@@ -16,11 +16,13 @@ type Programa = {
 };
 
 const PROGRAMAS = [
-  { nombre: "Ventana al Día", match: ["ventana al dia"] },
-  { nombre: "Un Toque a las Noticias", match: ["un toque a las noticias"] },
-  { nombre: "Sintonizados", match: ["sintonizados"] },
-  { nombre: "Línea de Tres", match: ["linea de tres", "línea de tres","linea de 3"] },
-  { nombre: "Dios con Nosotros", match: ["dios con nosotros"] }
+  { nombre: "Ventana al Día", match: ["Ventana al día","Ventana al Dia","ventana al dia", "VENTANA AL DÍA", "VENTANA AL DIA"] },
+  { nombre: "Un Toque a las Noticias", match: ["Un Toque a las Noticias","un toque a las noticias", "UN TOQUE A LAS NOTICIAS"] },
+  { nombre: "Sintonizados", match: ["Sintonizados","sintonizados", "SINTONIZADOS"] },
+  { nombre: "Línea de Tres", match: ["Línea de Tres","linea de tres", "línea de tres","linea de 3"] },
+  { nombre: "Dios con Nosotros", match: ["Dios con Nosotros","Dios con nosotros", "DIOS CON NOSOTROS"] },
+  { nombre: "CAMPUS", match: ["Campus","campus"] },
+  { nombre: "Aventuras al Aire", match: ["AVENTURAS AL AIRE", "aventuras al aire"] },
 ];
 
 function getVideoId(url: string): string | null {
@@ -51,7 +53,7 @@ function obtenerUltimosProgramas(videos: Video[]): Programa[] {
 
 export async function fetchYouTubePrograms() {
   const feed = await parser.parseURL(
-    "https://www.youtube.com/feeds/videos.xml?channel_id=UCz0MY5RSR6yoPuDJq8ugIcA" // 👈 poné tu channel_id real
+    "https://www.youtube.com/feeds/videos.xml?channel_id=UCz0MY5RSR6yoPuDJq8ugIcA" 
   );
 
   const videos: Video[] = feed.items.map((item: any) => ({
